@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshPress Clinic - Jus Kesehatan Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2E8B57; /* Hijau segar */
+            --secondary: #FF7F50; /* Oranye jeruk */
+            --accent: #FFD700; /* Kuning emas */
+            --light: #F8FFF8;
+            --dark: #1A3C27;
+            --gray: #6B7280;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: -5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1628992682633-bf2d40cb595f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background-color: var(--light);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 139, 87, 0.4);
+        }
+
+        /* Menu Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Menu Categories */
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .menu-item-price {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-item-body {
+            padding: 20px;
+        }
+
+        .menu-item-desc {
+            color: var(--gray);
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+
+        .menu-item-ingredients {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .ingredient {
+            background-color: rgba(46, 139, 87, 0.1);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .order-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .order-btn:hover {
+            background-color: var(--dark);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .contact-card h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            background-color: rgba(46, 139, 87, 0.1);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 20px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            background-color: var(--dark);
+        }
+
+        .wa-button {
+            background-color: #25D366;
+        }
+
+        .ig-button {
+            background: linear-gradient(45deg, #405DE6, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+
+        .map-container {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: none;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .floating-wa-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .floating-wa-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .category-filter {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .floating-wa {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .floating-wa-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-clinic-medical"></i>
+                </div>
+                <div>
+                    <div class="logo-text">Fresh<span>Press</span> Clinic</div>
+                    <div class="tagline">Jus Kesehatan Premium</div>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#menu">Menu Jus</a></li>
+                    <li><a href="#contact">Pesan Online</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt"></i> Dekat RS Bhakti Mulia, Jakarta Barat
+            </div>
+            <h1>Nutrisi Terspresi, <span>Segar Terjaga</span></h1>
+            <p>FreshPress Clinic menghadirkan jus kesehatan premium dengan metode cold-pressed untuk menjaga nutrisi maksimal. Khusus dirancang untuk mendukung pemulihan, energi, dan vitalitas Anda.</p>
+            <a href="#menu" class="cta-button">Lihat Menu & Pesan Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Menu Jus Kesehatan</h2>
+                <p>Pilih jus sesuai kebutuhan kesehatan Anda. Semua jus dibuat fresh daily dengan bahan berkualitas terbaik.</p>
+            </div>
+            
+            <div class="category-filter" id="categoryFilter">
+                <button class="category-btn active" data-category="all">Semua Jus</button>
+                <button class="category-btn" data-category="premium">Premium (Rp 25K-30K)</button>
+                <button class="category-btn" data-category="signature">Signature (Rp 16K-22K)</button>
+                <button class="category-btn" data-category="basic">Basic (Rp 10K-15K)</button>
+            </div>
+            
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pesan Online Sekarang</h2>
+                <p>Hubungi kami melalui WhatsApp, Instagram, atau kunjungi gerai kami di dekat RS Bhakti Mulia</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <h3>Kontak & Pemesanan</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>0850-8656-9078</p>
+                                <p>Klik untuk pesan langsung</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div>
+                                <h4>Instagram</h4>
+                                <p>@freshpress.clinic</p>
+                                <p>DM untuk info & promo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Lokasi</h4>
+                                <p>Dekat RS Bhakti Mulia</p>
+                                <p>Jakarta Barat</p>
+                                <p>Buka: 08.00 - 20.00 WIB</p>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="https://wa.me/6285086569078?text=Halo%20FreshPress%20Clinic,%20saya%20ingin%20pesan%20jus" class="social-link wa-button" target="_blank">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="https://instagram.com/freshpress.clinic" class="social-link ig-button" target="_blank">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                            <a href="tel:085086569078" class="social-link" style="background-color: var(--primary);">
+                                <i class="fas fa-phone"></i> Telepon
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <h3>Cara Pesan Online</h3>
+                        <ol style="padding-left: 20px; color: var(--gray);">
+                            <li style="margin-bottom: 10px;">Pilih jus dari menu kami</li>
+                            <li style="margin-bottom: 10px;">Hubungi kami via WhatsApp/Instagram</li>
+                            <li style="margin-bottom: 10px;">Sebutkan jus, jumlah, dan alamat pengiriman</li>
+                            <li style="margin-bottom: 10px;">Konfirmasi pembayaran (transfer/COD)</li>
+                            <li style="margin-bottom: 10px;">Tunggu pesanan Anda diantar</li>
+                        </ol>
+                        <p style="margin-top: 15px; color: var(--primary); font-weight: 600;">
+                            <i class="fas fa-shipping-fast"></i> Gratis ongkir wilayah Jakarta Barat (min. order Rp 50.000)
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.603424324666!2d106.78626847583162!3d-6.182341293810852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f6c4d8c16a91%3A0x3039d80b220cdc00!2sRumah%20Sakit%20Bhakti%20Mulia!5e0!3m2!1sen!2sid!4v1692189761463!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang FreshPress Clinic</h2>
+                <p>Kami berkomitmen menyajikan jus kesehatan terbaik dengan metode cold-pressed untuk menjaga nutrisi maksimal</p>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto; background-color: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <h3 style="color: var(--dark); margin-bottom: 20px; font-size: 1.8rem;">Mengapa Memilih Kami?</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 30px;">
+                    <div style="text-align: center;">
+                        <div style="background-color: rgba(46, 139, 87, 0.1); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: var(--primary); font-size: 30px;">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">100% Bahan Alami</h4>
+                        <p style="color: var(--gray);">Tidak menggunakan pemanis buatan, pengawet, atau pewarna</p>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="background-color: rgba(46, 139, 87, 0.1); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: var(--primary); font-size: 30px;">
+                            <i class="fas fa-prescription-bottle"></i>
+                        </div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">Cold-Pressed Technology</h4>
+                        <p style="color: var(--gray);">Metode pres dingin menjaga enzim dan vitamin tetap utuh</p>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div style="background-color: rgba(46, 139, 87, 0.1); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: var(--primary); font-size: 30px;">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">Fokus Kesehatan</h4>
+                        <p style="color: var(--gray);">Khusus dirancang untuk pasien, keluarga, dan tenaga kesehatan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="floating-wa">
+        <a href="https://wa.me/6285086569078?text=Halo%20FreshPress%20Clinic,%20saya%20ingin%20pesan%20jus" class="floating-wa-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FreshPress Clinic</h3>
+                    <p style="color: #ccc; margin-bottom: 20px;">Jus kesehatan premium dengan metode cold-pressed. Nutrisi terjaga, manfaat maksimal.</p>
+                    <div class="social-links">
+                        <a href="https://wa.me/6285086569078" class="social-link wa-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://instagram.com/freshpress.clinic" class="social-link ig-button" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" class="social-link" style="background-color: #1877F2;" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Menu Populer</h3>
+                    <ul class="footer-links">
+                        <li><a href="#menu">Immune Booster</a></li>
+                        <li><a href="#menu">Quick Recovery</a></li>
+                        <li><a href="#menu">Detox Green</a></li>
+                        <li><a href="#menu">Glowing Skin</a></li>
+                        <li><a href="#menu">Mangga Passion</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Informasi</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#menu">Menu Jus</a></li>
+                        <li><a href="#contact">Pesan Online</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#contact">Delivery Area</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak Kami</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Dekat RS Bhakti Mulia, Jakarta Barat</li>
+                        <li><i class="fab fa-whatsapp" style="margin-right: 10px;"></i> 0850-8656-9078</li>
+                        <li><i class="fab fa-instagram" style="margin-right: 10px;"></i> @freshpress.clinic</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> 08.00 - 20.00 WIB</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 FreshPress Clinic. Hak Cipta Dilindungi. | Designed with <i class="fas fa-heart" style="color: #FF7F50;"></i> for your health</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('show') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Menu Data
+        const menuItems = [
+            // PREMIUM JUICES (Rp 25,000 - 30,000)
+            {
+                id: 1,
+                name: "Immune Booster",
+                price: 30000,
+                category: "premium",
+                description: "Kombinasi jeruk, jahe, kurma & madu untuk meningkatkan sistem imun tubuh.",
+                ingredients: ["Jeruk", "Jahe", "Kurma", "Madu"],
+                popular: true
+            },
+            {
+                id: 2,
+                name: "Quick Recovery",
+                price: 28000,
+                category: "premium",
+                description: "Wortel, apel, bit & jahe khusus untuk pemulihan pasca sakit.",
+                ingredients: ["Wortel", "Apel", "Bit", "Jahe"],
+                popular: true
+            },
+            {
+                id: 3,
+                name: "Glowing Skin",
+                price: 29000,
+                category: "premium",
+                description: "Alpukat, pepaya, susu almond & madu untuk kulit sehat bercahaya.",
+                ingredients: ["Alpukat", "Pepaya", "Susu Almond", "Madu"],
+                popular: true
+            },
+            {
+                id: 4,
+                name: "Energy Shift",
+                price: 32000,
+                category: "premium",
+                description: "Bit, pisang, susu almond & kopi untuk tenaga kesehatan shift malam.",
+                ingredients: ["Bit", "Pisang", "Susu Almond", "Kopi"],
+                popular: false
+            },
+            {
+                id: 5,
+                name: "Dragon Bowl Smoothie",
+                price: 25000,
+                category: "premium",
+                description: "Naga merah, pisang, chia seed dengan topping granola.",
+                ingredients: ["Naga Merah", "Pisang", "Chia Seed", "Granola"],
+                popular: false
+            },
+            
+            // SIGNATURE JUICES (Rp 16,000 - 22,000)
+            {
+                id: 6,
+                name: "Detox Green",
+                price: 16000,
+                category: "signature",
+                description: "Bayam, nanas, apel hijau & jeruk nipis untuk detoksifikasi alami.",
+                ingredients: ["Bayam", "Nanas", "Apel Hijau", "Jeruk Nipis"],
+                popular: true
+            },
+            {
+                id: 7,
+                name: "Mangga Passion",
+                price: 22000,
+                category: "signature",
+                description: "Perpaduan mangga harum manis dengan markisa yang menyegarkan.",
+                ingredients: ["Mangga", "Markisa", "Yogurt"],
+                popular: false
+            },
+            {
+                id: 8,
+                name: "Stroberi Pisang",
+                price: 20000,
+                category: "signature",
+                description: "Kombinasi stroberi dan pisang dengan yogurt untuk pencernaan sehat.",
+                ingredients: ["Stroberi", "Pisang", "Yogurt"],
+                popular: true
+            },
+            {
+                id: 9,
+                name: "Kunyit Asam",
+                price: 18000,
+                category: "signature",
+                description: "Kunyit, asam jawa & madu untuk anti-inflamasi dan pencernaan.",
+                ingredients: ["Kunyit", "Asam Jawa", "Madu", "Jeruk Nipis"],
+                popular: false
+            },
+            {
+                id: 10,
+                name: "Alpukat Coklat",
+                price: 22000,
+                category: "signature",
+                description: "Alpukat creamy dengan susu dan coklat bubuk, tinggi energi.",
+                ingredients: ["Alpukat", "Susu", "Coklat Bubuk"],
+                popular: true
+            },
+            
+            // BASIC JUICES (Rp 10,000 - 15,000)
+            {
+                id: 11,
+                name: "Jus Jeruk Peras",
+                price: 15000,
+                category: "basic",
+                description: "Jeruk peras asli tanpa gula tambahan, kaya vitamin C.",
+                ingredients: ["Jeruk Lokal"],
+                popular: true
+            },
+            {
+                id: 12,
+                name: "Jus Semangka Mint",
+                price: 12000,
+                category: "basic",
+                description: "Semangka segar dengan daun mint, sangat menyegarkan.",
+                ingredients: ["Semangka", "Daun Mint"],
+                popular: false
+            },
+            {
+                id: 13,
+                name: "Jus Jambu Merah",
+                price: 14000,
+                category: "basic",
+                description: "Jambu biji merah kaya vitamin C dengan sedikit jeruk nipis.",
+                ingredients: ["Jambu Biji Merah", "Jeruk Nipis"],
+                popular: false
+            },
+            {
+                id: 14,
+                name: "Jus Nanas Madu",
+                price: 15000,
+                category: "basic",
+                description: "Nanas segar dengan madu murni, baik untuk pencernaan.",
+                ingredients: ["Nanas", "Madu"],
+                popular: true
+            },
+            {
+                id: 15,
+                name: "Wortel Apel",
+                price: 16000,
+                category: "basic",
+                description: "Kombinasi wortel dan apel malang, baik untuk kesehatan mata.",
+                ingredients: ["Wortel", "Apel Malang"],
+                popular: true
+            }
+        ];
+        
+        // Render Menu Items
+        const menuGrid = document.getElementById('menuGrid');
+        const categoryFilter = document.getElementById('categoryFilter');
+        
+        function renderMenuItems(category = 'all') {
+            menuGrid.innerHTML = '';
+            
+            const filteredItems = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+            
+            filteredItems.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
